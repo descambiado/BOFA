@@ -8,11 +8,9 @@
 ![Scripts](https://img.shields.io/badge/scripts-96%2B-orange)
 ![Flows](https://img.shields.io/badge/flows-25-blue)
 
-BOFA is an open execution fabric for **authorized security workflows, evidence and policy-gated AI copilots**.
+BOFA is a local-first runtime for **duplicate-aware web/API hunting**. It keeps memory per bounty program, compares snapshots of the attack surface, scores novelty and duplicate risk, and turns noisy findings into a short review queue for a human, with the evidence and run history attached.
 
-Its current promise is simple:
-
-**BOFA makes authorization travel with every run, from a local workstation to an ephemeral cloud worker.**
+Under the hood it is an open execution fabric for authorized security workflows, where **authorization travels with every run**, from a local workstation to an ephemeral cloud worker, and AI copilots are gated by policy.
 
 ---
 
@@ -37,6 +35,32 @@ That generates a real workspace with:
 - findings and review queue exports
 
 The demo leaves human-readable output under `data/demo_bounty_workspace/summary/` plus BOFA runtime artifacts under `data/demo_bounty_workspace/runtime/reports/workspaces/`.
+
+### What you should see
+
+The demo runs on **sample data for a fictional program** (`Acme Demo Workspace`), not on a real target. On a clean checkout it reports:
+
+```text
+Counts: 4 imports, 4 snapshots, 35 findings, 27 review queue items
+```
+
+and writes `data/demo_bounty_workspace/summary/demo_summary.md`, whose top entries look like this (sample data; the hypothesis text is currently generated in Spanish):
+
+```text
+1. Authorization checks may be inconsistent around this surface: /api/v2/admin/export
+   - next_manual_step: Repetir el flujo con otro rol o sesión y comprobar si cambia el acceso al mismo objeto.
+   - novelty: 79.0
+   - duplicate_risk: 50.0
+   - root_cause: authorization_check_missing
+   - report_candidate: True
+2. Internal or preview surface may have leaked into reachable scope: /api/v2/internal/users
+   - novelty: 69.0
+   - duplicate_risk: 50.0
+   - root_cause: internal_surface_exposure
+   - report_candidate: False
+```
+
+Each entry is a lead for a human to verify, not a confirmed vulnerability.
 
 ---
 
